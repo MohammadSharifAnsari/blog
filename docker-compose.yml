@@ -1,0 +1,25 @@
+version: "3.9"
+
+services:
+  server:
+    build: ./blog_backend
+    ports:
+      - "8000:8000"
+    container_name: blog_backend
+    networks:
+      - fullStack-net
+    restart: unless-stopped
+  client:
+    build: ./blog_frontend
+    ports:
+      - "5174:3000"
+    container_name: blog_frontend
+    networks:
+      - fullStack-net
+    depends_on:
+      - server
+    restart: unless-stopped
+
+networks:
+  fullStack-net:
+    driver: bridge
